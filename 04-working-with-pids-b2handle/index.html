@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="last-modified" content="2017-09-13 21:32:13 +0000">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- meta "search-domain" used for google site search function google_search() -->
+    <meta name="search-domain" value="http://data-lessons.github.io/library-persistent-identifiers">
+    <link rel="stylesheet" type="text/css" href="../assets/css/bootstrap.css" />
+    <link rel="stylesheet" type="text/css" href="../assets/css/bootstrap-theme.css" />
+    <link rel="stylesheet" type="text/css" href="../assets/css/lesson.css" />
+    
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon-swc.ico" />
+    
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+	<script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+	<script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+	<![endif]-->
+    <title>Lesson Title: Working with Persistent Identifiers - B2HANDLE</title>
+  </head>
+  <body>
+    <div class="container">
+      
+<nav class="navbar navbar-default">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+
+      
+      
+      <a href="https://software-carpentry.org" class="pull-left">
+        <img class="navbar-logo" src="../assets/img/swc-icon-blue.svg" alt="Software Carpentry logo" />
+      </a>
+      
+
+      
+      <a class="navbar-brand" href="../">Home</a>
+
+    </div>
+    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+      <ul class="nav navbar-nav">
+
+	
+        <li><a href="../conduct/">Code of Conduct</a></li>
+
+	
+        
+        <li><a href="../setup/">Setup</a></li>
+        <li class="dropdown">
+          <a href="../" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Episodes <span class="caret"></span></a>
+          <ul class="dropdown-menu">
+            
+            <li><a href="../01-introduction/">Introduction</a></li>
+            
+            <li><a href="../02-working-with-pids-curl/">Working with Persistent Identifiers - Curl</a></li>
+            
+            <li><a href="../03-working-with-pids-epicclient/">Working with Persistent Identifiers - EPIC API</a></li>
+            
+            <li><a href="../04-working-with-pids-b2handle/">Working with Persistent Identifiers - B2HANDLE</a></li>
+            
+	    <li role="separator" class="divider"></li>
+            <li><a href="../aio/">All in one page (Beta)</a></li>
+          </ul>
+        </li>
+	
+
+	
+	
+        <li class="dropdown">
+          <a href="../" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Extras <span class="caret"></span></a>
+          <ul class="dropdown-menu">
+            <li><a href="../reference/">Reference</a></li>
+            
+            <li><a href="../about/">About</a></li>
+            
+            <li><a href="../discuss/">Discussion</a></li>
+            
+            <li><a href="../figures/">Figures</a></li>
+            
+            <li><a href="../guide/">Instructor Notes</a></li>
+            
+          </ul>
+        </li>
+	
+
+	
+        <li><a href="../license/">License</a></li>
+	
+	<li><a href="https://github.com/data-lessons/library-persistent-identifiers/edit/gh-pages/_episodes/04-working-with-pids-b2handle.md">Improve this page <span class="glyphicon glyphicon-pencil" aria-hidden="true"></span></a></li>
+	
+      </ul>
+      <form class="navbar-form navbar-right" role="search" id="search" onsubmit="google_search(); return false;">
+        <div class="form-group">
+          <input type="text" id="google-search" placeholder="Search..." aria-label="Google site search">
+        </div>
+      </form>
+    </div>
+  </div>
+</nav>
+
+
+<div class="row">
+  <div class="col-md-1">
+    <h3>
+      
+      <a href="../03-working-with-pids-epicclient/"><span class="glyphicon glyphicon-menu-left" aria-hidden="true"></span><span class="sr-only">previous episode</span></a>
+      
+    </h3>
+  </div>
+  <div class="col-md-10">
+    
+    <h3 class="maintitle"><a href="../">Lesson Title</a></h3>
+    
+  </div>
+  <div class="col-md-1">
+    <h3>
+      
+      <a href="../"><span class="glyphicon glyphicon-menu-up" aria-hidden="true"></span><span class="sr-only">lesson home</span></a>
+      
+    </h3>
+  </div>
+</div>
+
+<article>
+<div class="row">
+  <div class="col-md-1">
+  </div>
+  <div class="col-md-10">
+    <h1 class="maintitle">Working with Persistent Identifiers - B2HANDLE</h1>
+  </div>
+  <div class="col-md-1">
+  </div>
+</div>
+
+
+<blockquote class="objectives">
+  <h2>Overview</h2>
+
+  <div class="row">
+    <div class="col-md-3">
+      <strong>Teaching:</strong> 0 min
+      <br/>
+      <strong>Exercises:</strong> 0 min
+    </div>
+    <div class="col-md-9">
+      <strong>Questions</strong>
+      <ul>
+	
+	<li><p>Key question</p>
+</li>
+	
+      </ul>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-3">
+    </div>
+    <div class="col-md-9">
+      <strong>Objectives</strong>
+      <ul>
+	
+	<li><p>First objective.</p>
+</li>
+	
+      </ul>
+    </div>
+  </div>
+
+</blockquote>
+
+<p>This lecture illustrates the use of PIDs, more specifically it shows how to employ <a href="handle.net">handles</a> using the <a href="https://github.com/EUDAT-B2SAFE/B2HANDLE">B2HANDLE library</a>.</p>
+
+<h2 id="prerequisites">Prerequisites</h2>
+<p>If you are not working on one of our test machines you need to install the B2HANDLE library and apply for a prefix. For instructions please follow the documentation:</p>
+
+<p>,<a href="https://github.com/EUDAT-B2SAFE/B2HANDLE/blob/master/README.md">https://github.com/EUDAT-B2SAFE/B2HANDLE/blob/master/README.md</a></p>
+
+<p><a href="http://eudat-b2safe.github.io/B2HANDLE/handleclient.html#authentication">http://eudat-b2safe.github.io/B2HANDLE/handleclient.html#authentication</a></p>
+
+<h2 id="warming-up-using-pids">Warming-up: Using PIDs</h2>
+<p>Below  you find three different PIDs and their corresponding global resolver</p>
+
+<ul>
+  <li>
+    <p>Handle</p>
+
+    <p>PID: 11304/cf8956a2-39d3-11e5-8a18-f31aa6f4d448</p>
+
+    <p>Resolver: http://hdl.handle.net/</p>
+  </li>
+  <li>
+    <p>Doi</p>
+
+    <p>PID: 10.3389/fgene.2013.00289</p>
+
+    <p>Resolver: http://dx.doi.org/</p>
+  </li>
+  <li>
+    <p>Ark</p>
+
+    <p>PID: ark:/13030/tf5p30086k</p>
+
+    <p>Resolver: https://nbn-resolving.org/</p>
+  </li>
+</ul>
+
+<p>You can either go to the resolver in your webbrowser and type in the PID to get to the data behind it. You can also concatenate the resolver and the PID.</p>
+
+<p><strong>Try to resolve the handle PID with the DOI resolver and vice-versa.</strong></p>
+
+<p><strong>In the handle resolver you will find a box “Don’t redirect to URLs”, if you tick this box, what information do you get?</strong></p>
+
+<p>Each PID consists of a <em>prefix</em> which is linked to an administratory domain (e.g. a journal) and a <em>suffix</em>. The prefix is handed out by an issuer such as CNRI for handle or DataCite for DOIs. Once you are admin of a prefix, you can register as many data objects as you want by extending the prefix with a suffix. Note, that the suffixes need to be unique for each data object. The epic client helps you with that.</p>
+
+<h2 id="managing-pids">Managing PIDs</h2>
+
+<h4 id="training-machine">Training machine</h4>
+<p>On our user interface machines we already installed all necessary packages and the B2HANDLE library. You will find your credentaials for this tutorials in the folder */home/<user>/credentials/cred_b2handle*.</user></p>
+
+<h4 id="own-laptop">Own laptop</h4>
+<p>In case you are working on your own laptop with your own python, please install the B2HANDLE library.</p>
+
+<h2 id="managing-pids-1">Managing PIDs</h2>
+<p>How do repositories create PIDs for data objects?
+How can you create a PID for your own data objects?</p>
+
+<h4 id="example-workflow">Example workflow</h4>
+<ol>
+  <li>Obtain a prefix from an resolver admin (See Prerequisites)</li>
+  <li>Set up internet connection to the PID server with a client</li>
+  <li>Create a PID</li>
+  <li>Link PID and location of the data object</li>
+</ol>
+
+<p>In the tutorial below we will work with a test handle server located at SURFsara. That means the PIDs we create are not resolvable via the global handle resolver or via the DOI resolver.</p>
+
+<h4 id="for-resolving-pids-please-use">For resolving PIDs please use:</h4>
+<p><code class="highlighter-rouge">http://epic3.storage.surfsara.nl:8001</code></p>
+
+<h3 id="import-necessary-libraries">Import necessary libraries:</h3>
+
+<div class="language-py highlighter-rouge"><pre class="highlight"><code><span class="kn">from</span> <span class="nn">b2handle.clientcredentials</span> <span class="kn">import</span> <span class="n">PIDClientCredentials</span>
+<span class="kn">from</span> <span class="nn">b2handle.handleclient</span> <span class="kn">import</span> <span class="n">EUDATHandleClient</span>
+
+<span class="kn">import</span> <span class="nn">uuid</span>
+<span class="kn">import</span> <span class="nn">hashlib</span>
+<span class="kn">import</span> <span class="nn">os</span><span class="o">,</span> <span class="nn">shutil</span>
+</code></pre>
+</div>
+<h3 id="connect-to-the-surfsara-handle-server">Connect to the SURFsara handle server</h3>
+<p>To connect to the epic server you need to provide a prefix, the private key and the certificate; alternatively the library also provides authentication with username/password. This information is stored in a json file <em>cred_file.json</em> and should look like this:</p>
+<div class="language-sh highlighter-rouge"><pre class="highlight"><code><span class="o">{</span>
+    <span class="s2">"handle_server_url"</span>: <span class="s2">"https://epic3.storage.surfsara.nl:8001"</span>,
+    <span class="s2">"private_key"</span>: <span class="s2">"/&lt;full path&gt;/credentials/cred_b2handle/355_841_privkey.pem"</span>,
+    <span class="s2">"certificate_only"</span>: <span class="s2">"/&lt;full path&gt;/credentials/cred_b2handle/355_841_certificate_only.pem"</span>,
+    <span class="s2">"prefix"</span>: <span class="s2">"841"</span>,
+    <span class="s2">"handleowner"</span>: <span class="s2">"200:0.NA/841"</span>,
+    <span class="s2">"reverse_username"</span>: <span class="s2">"841"</span>,
+    <span class="s2">"reverse_password"</span>: <span class="s2">"****"</span>,
+    <span class="s2">"HTTPS_verify"</span>: <span class="s2">"True"</span>
+<span class="o">}</span>
+</code></pre>
+</div>
+<p>On the user interface machines you can find such a file and all necessary certificates and keys in */<full path="">/credentials/cred_b2handle/*. Please adopt the *<full path="">* appropriately.</full></full></p>
+
+<ul>
+  <li>Parse credentials
+    <div class="language-py highlighter-rouge"><pre class="highlight"><code><span class="n">cred</span> <span class="o">=</span> <span class="n">PIDClientCredentials</span><span class="o">.</span><span class="n">load_from_JSON</span><span class="p">(</span><span class="s">'&lt;full_path&gt;/cred_file.json'</span><span class="p">)</span>
+</code></pre>
+    </div>
+  </li>
+  <li>Retrieve some information about the server, this server also hosts the resolver which we will use later
+    <div class="language-py highlighter-rouge"><pre class="highlight"><code><span class="k">print</span><span class="p">(</span><span class="s">'PID prefix '</span> <span class="o">+</span> <span class="n">cred</span><span class="o">.</span><span class="n">get_prefix</span><span class="p">())</span>
+<span class="k">print</span><span class="p">(</span><span class="s">'Server '</span> <span class="o">+</span> <span class="n">cred</span><span class="o">.</span><span class="n">get_server_URL</span><span class="p">())</span>
+</code></pre>
+    </div>
+  </li>
+  <li>Create an instance of the client by oassing your credentials:
+    <div class="language-py highlighter-rouge"><pre class="highlight"><code><span class="n">ec</span> <span class="o">=</span> <span class="n">EUDATHandleClient</span><span class="o">.</span><span class="n">instantiate_with_credentials</span><span class="p">(</span><span class="n">cred</span><span class="p">)</span>
+</code></pre>
+    </div>
+  </li>
+</ul>
+
+<h2 id="registering-a-file">Registering a file</h2>
+<h3 id="we-will-register-a-public-file-from-figshare">We will register a public file from figshare.</h3>
+<p>First store the file location.</p>
+<div class="language-py highlighter-rouge"><pre class="highlight"><code><span class="n">fileLocation</span> <span class="o">=</span> <span class="s">'https://ndownloader.figshare.com/files/2292172'</span>
+</code></pre>
+</div>
+
+<h3 id="building-the-pid">Building the PID:</h3>
+<ul>
+  <li>Create a universally unique identifier (uuid)</li>
+  <li>Take function for this from
+    <div class="language-py highlighter-rouge"><pre class="highlight"><code><span class="kn">import</span> <span class="nn">uuid</span>
+<span class="n">uid</span> <span class="o">=</span> <span class="n">uuid</span><span class="o">.</span><span class="n">uuid1</span><span class="p">()</span>
+<span class="k">print</span><span class="p">(</span><span class="n">uid</span><span class="p">)</span>
+<span class="k">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">uid</span><span class="p">))</span>
+</code></pre>
+    </div>
+  </li>
+  <li>Concatenate your PID prefix and the uuid to create the full PID
+    <div class="language-py highlighter-rouge"><pre class="highlight"><code><span class="n">pid</span> <span class="o">=</span> <span class="n">cred</span><span class="o">.</span><span class="n">get_prefix</span><span class="p">()</span> <span class="o">+</span> <span class="s">'/'</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">uid</span><span class="p">)</span>
+<span class="k">print</span><span class="p">(</span><span class="n">pid</span><span class="p">)</span>
+</code></pre>
+    </div>
+  </li>
+</ul>
+
+<p>We now have an opaque string which is unique to our resolver since
+the prefix is unique (handed out by administrators of the resolver).
+The suffix has been created with the uuid function.</p>
+
+<ul>
+  <li>Link the PID and the data object. We would like the PID to point to the location we stored in <em>fileLocation</em></li>
+</ul>
+
+<div class="language-py highlighter-rouge"><pre class="highlight"><code><span class="n">Handle</span> <span class="o">=</span> <span class="n">ec</span><span class="o">.</span><span class="n">register_handle</span><span class="p">(</span><span class="n">pid</span><span class="p">,</span> <span class="n">fileLocation</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<p>Let’s go to the resolver and see what is stored there
+<code class="highlighter-rouge">http://epic3.storage.surfsara.nl:8001</code>.
+We can get some information on the data from the resolver.
+We can retrieve the data object itself via the web-browser.</p>
+
+<p><strong>Download the file via the resolver. Try to use <em>wget</em> when working remotely on our training machine.</strong></p>
+
+<p><strong>How is the data stored when downloading via the browser and how via <em>wget</em>?</strong></p>
+
+<p><strong>Have a look at the metadata stored in the PID entry.</strong></p>
+
+<p><strong>What happens if you try to reregister the file with the same PID?</strong></p>
+<div class="language-py highlighter-rouge"><pre class="highlight"><code><span class="n">newHandle</span> <span class="o">=</span> <span class="n">ec</span><span class="o">.</span><span class="n">createHandle</span><span class="p">(</span><span class="n">pid</span><span class="p">,</span> <span class="n">fileLocation</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h3 id="store-some-handy-information-with-your-file">Store some handy information with your file</h3>
+<ul>
+  <li>We can store some more information in the PID entry with the function <em>modifyHandle</em>
+    <div class="language-py highlighter-rouge"><pre class="highlight"><code><span class="err">?</span><span class="n">ec</span><span class="o">.</span><span class="n">modify_handle_value</span>
+</code></pre>
+    </div>
+    <p>We can update and create several key-value pairs in one go. To this end we create a python dictionary and pass it to the function.</p>
+    <div class="language-py highlighter-rouge"><pre class="highlight"><code><span class="n">args</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">([(</span><span class="s">'TYPE'</span><span class="p">,</span> <span class="s">'file'</span><span class="p">)])</span>
+<span class="n">ec</span><span class="o">.</span><span class="n">modify_handle_value</span><span class="p">(</span><span class="n">Handle</span><span class="p">,</span> <span class="n">ttl</span><span class="o">=</span><span class="bp">None</span><span class="p">,</span> <span class="n">add_if_not_exist</span><span class="o">=</span><span class="bp">True</span><span class="p">,</span> <span class="o">**</span><span class="n">args</span><span class="p">)</span>
+</code></pre>
+    </div>
+  </li>
+  <li>We want to store information on identity of the file, e.g. the md5 checksum. We first have
+to generate the checksum. However, we can only create checksums for files which we
+have access to with our python compiler. In the step above we can download the file and
+then continue to calculate the checksum. <strong>NOTE</strong> the filename might depend on the download method.</li>
+</ul>
+
+<div class="language-py highlighter-rouge"><pre class="highlight"><code><span class="kn">import</span> <span class="nn">hashlib</span>
+<span class="n">md5sum</span> <span class="o">=</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">md5</span><span class="p">(</span><span class="s">'/&lt;PATH&gt;/surveys.csv'</span><span class="p">)</span><span class="o">.</span><span class="n">hexdigest</span><span class="p">()</span>
+<span class="n">args</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">([(</span><span class="s">'TYPE'</span><span class="p">,</span> <span class="s">'file'</span><span class="p">),</span> <span class="p">(</span><span class="s">'MD5'</span><span class="p">,</span> <span class="n">md5sum</span><span class="p">)])</span>
+<span class="n">ec</span><span class="o">.</span><span class="n">modify_handle_value</span><span class="p">(</span><span class="n">Handle</span><span class="p">,</span> <span class="n">ttl</span><span class="o">=</span><span class="bp">None</span><span class="p">,</span> <span class="n">add_if_not_exist</span><span class="o">=</span><span class="bp">True</span><span class="p">,</span> <span class="o">**</span><span class="n">args</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<ul>
+  <li>
+    <p>With the resolver we can access this information. Note, this data is publicly available to anyone.</p>
+  </li>
+  <li>
+    <p>We can also access the information via the client:</p>
+    <div class="language-py highlighter-rouge"><pre class="highlight"><code>  <span class="n">ec</span><span class="o">.</span><span class="n">retrieve_handle_record</span><span class="p">(</span><span class="n">Handle</span><span class="p">)</span>
+</code></pre>
+    </div>
+  </li>
+</ul>
+
+<h3 id="updating-pid-entries">Updating PID entries</h3>
+<ul>
+  <li>Assume location of file has changed. This means we need to modify the URL field.</li>
+</ul>
+
+<div class="language-py highlighter-rouge"><pre class="highlight"><code><span class="n">ec</span><span class="o">.</span><span class="n">modify_handle_value</span><span class="p">(</span><span class="n">Handle</span><span class="p">,</span> <span class="n">ttl</span><span class="o">=</span><span class="bp">None</span><span class="p">,</span> <span class="n">add_if_not_exist</span><span class="o">=</span><span class="bp">True</span><span class="p">,</span> <span class="o">**</span><span class="nb">dict</span><span class="p">([(</span><span class="s">'URL'</span><span class="p">,</span> <span class="s">'/&lt;PATH&gt;/surveys.csv'</span><span class="p">)]))</span>
+</code></pre>
+</div>
+
+<p><strong>Try to fetch some metadata on the file from the resolver.</strong></p>
+
+<p><strong>Try to resolve directly to the file. What happens?</strong></p>
+
+<p>We updated the “URL” with a local path on a personal machine. That means you can no longer download the data
+directly, but you have access to the data stored in the PID.</p>
+
+<ul>
+  <li>Information stored with the PID is ALWAYS public</li>
+  <li>Data itself can lie on a protected server/computer and not be accessible for everyone</li>
+</ul>
+
+<h2 id="linking-two-files">Linking two files</h2>
+<p>We know that the file in the figshare repository and our local file are identical. We want to store this information
+in the PIDs.</p>
+
+<ul>
+  <li>Reregister the figshare file</li>
+  <li>First create a new PID
+    <div class="language-py highlighter-rouge"><pre class="highlight"><code><span class="n">uid</span> <span class="o">=</span> <span class="n">uuid</span><span class="o">.</span><span class="n">uuid1</span><span class="p">()</span>
+<span class="k">print</span><span class="p">(</span><span class="n">uid</span><span class="p">)</span>
+<span class="n">pid</span> <span class="o">=</span> <span class="n">cred</span><span class="o">.</span><span class="n">get_prefix</span><span class="p">()</span> <span class="o">+</span> <span class="s">'/'</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">uid</span><span class="p">)</span>
+</code></pre>
+    </div>
+  </li>
+  <li>Link the new PID/handle to the public figshare data which is still stored in <em>fileLocation</em></li>
+</ul>
+
+<div class="language-py highlighter-rouge"><pre class="highlight"><code><span class="n">newHandle</span> <span class="o">=</span> <span class="n">ec</span><span class="o">.</span><span class="n">register_handle</span><span class="p">(</span><span class="n">pid</span><span class="p">,</span> <span class="n">fileLocation</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<ul>
+  <li>Leave information that local file should be the same as the figshare file</li>
+</ul>
+
+<div class="language-py highlighter-rouge"><pre class="highlight"><code><span class="n">ec</span><span class="o">.</span><span class="n">modify_handle_value</span><span class="p">(</span><span class="n">Handle</span><span class="p">,</span> <span class="n">ttl</span><span class="o">=</span><span class="bp">None</span><span class="p">,</span> <span class="n">add_if_not_exist</span><span class="o">=</span><span class="bp">True</span><span class="p">,</span> <span class="o">**</span><span class="nb">dict</span><span class="p">([(</span><span class="s">'REPLICA'</span><span class="p">,</span> <span class="n">newHandle</span><span class="p">)]))</span>
+</code></pre>
+</div>
+
+<h3 id="reverse-look-ups">Reverse look-ups</h3>
+<p><strong>TODO</strong>
+The epic API extends the handle API with reverse look-ups. Assume you just know some of the metadata stored with a PID but not the full PID. How can you get to the URL field to retrieve the data?</p>
+
+<p>We can fetch the first data with a certain checksum:</p>
+<div class="language-py highlighter-rouge"><pre class="highlight"><code><span class="n">args</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">([(</span><span class="s">'CHECKSUM'</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="s">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">md5sum</span><span class="p">)))])</span>
+<span class="n">Handle</span> <span class="o">=</span> <span class="n">ec</span><span class="o">.</span><span class="n">search_handle</span><span class="p">(</span><span class="o">**</span><span class="n">args</span><span class="p">)</span>
+<span class="n">url</span> <span class="o">=</span> <span class="n">ec</span><span class="o">.</span><span class="n">get_value_from_handle</span><span class="p">(</span><span class="n">Handle</span><span class="p">,</span> <span class="s">'URL'</span><span class="p">)</span>
+<span class="k">print</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+</code></pre>
+</div>
+
+<h3 id="using-the-epicclient-command-line-interface-cli">Using the epicclient Command Line Interface (CLI)</h3>
+<p>For now we directly worked with the library. EUDAT provides an <a href="https://github.com/EUDAT-B2SAFE/B2SAFE-core/blob/master/cmd/epicclient2.py">epicclient</a> which can be used as command line interface (CLI) based on the B2HANDLE.
+You can list all options for the CLI on the commandline with:</p>
+
+<div class="language-sh highlighter-rouge"><pre class="highlight"><code>python epicclient2.py os &lt;full path&gt;/cred_file.json -h
+</code></pre>
+</div>
+
+<p>The functions are adjusted to the functionality in the EUDAT B2SAFE service, but can serve as reference implementation for other use cases.</p>
+
+
+<blockquote class="keypoints">
+  <h2>Key Points</h2>
+  <ul>
+    
+    <li><p>First key point.</p>
+</li>
+    
+  </ul>
+</blockquote>
+
+</article>
+
+<div class="row">
+  <div class="col-md-1">
+    <h3>
+      
+      <a href="../03-working-with-pids-epicclient/"><span class="glyphicon glyphicon-menu-left" aria-hidden="true"></span><span class="sr-only">previous episode</span></a>
+      
+    </h3>
+  </div>
+  <div class="col-md-10">
+    
+  </div>
+  <div class="col-md-1">
+    <h3>
+      
+      <a href="../"><span class="glyphicon glyphicon-menu-up" aria-hidden="true"></span><span class="sr-only">lesson home</span></a>
+      
+    </h3>
+  </div>
+</div>
+
+
+      
+      
+<footer>
+  <div class="row">
+    <div class="col-md-6" align="left">
+      <h4>
+	Copyright &copy; 2016–2017
+	
+	<a href="https://software-carpentry.org">Software Carpentry Foundation</a>
+	
+      </h4>
+    </div>
+    <div class="col-md-6" align="right">
+      <h4>
+	
+	<a href="https://github.com/data-lessons/library-persistent-identifiers/edit/gh-pages/_episodes/04-working-with-pids-b2handle.md">Edit on GitHub</a>
+	
+	/
+	<a href="https://github.com/data-lessons/library-persistent-identifiers/blob/gh-pages/CONTRIBUTING.md">Contributing</a>
+	/
+	<a href="https://github.com/data-lessons/library-persistent-identifiers/">Source</a>
+	/
+	<a href="https://github.com/data-lessons/library-persistent-identifiers/blob/gh-pages/CITATION">Cite</a>
+	/
+	<a href="mailto:lessons@software-carpentry.org">Contact</a>
+      </h4>
+    </div>
+  </div>
+</footer>
+
+      
+    </div>
+    
+<script src="../assets/js/jquery.min.js"></script>
+<script src="../assets/js/bootstrap.min.js"></script>
+<script src="../assets/js/lesson.js"></script>
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+  ga('create', 'UA-37305346-2', 'auto');
+  ga('send', 'pageview');
+</script>
+
+  </body>
+</html>
